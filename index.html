@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pupu PlayVerse — 3D Animated Gaming Portal &amp; Funny Photo Games</title>
+  <meta name="description" content="Pupu PlayVerse: 3D animated online gaming website with crisp floating portrait background, gaming backdrops behind every photo, 8 instant playable games including funny Pupu photo games, top online gaming sites, live API, and phone game link vault.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 1. Vibrant 3D Game Arena Background + Small Crisp Animated Sketch Portrait -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-arena-wall"></div>
+    <div class="bg-aurora"></div>
+    <canvas id="fx3d-canvas"></canvas>
+    <div class="bg-sketch-frame" id="bgSketchFrame">
+      <div class="bg-sketch-inner">
+        <img src="assets/hero-bg-sketch.jpg" alt="Pupu sketch portrait">
+        <span class="bg-sketch-tag">⚡ PUPU 3D MODE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/player-avatar.jpg" alt="Pupu avatar" class="brand-avatar">
+        <span>Pupu <em>PlayVerse</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#arcade">8 Instant Games</a>
+        <a href="#sites">Game Sites</a>
+        <a href="#vault">Paste Phone Link</a>
+        <a href="#discover">Live API</a>
+      </nav>
+      <div class="nav-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>All 3D Live</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Welcome to Pupu PlayVerse · 3D Edition</span>
+          </div>
+          <h1 class="hero-title">
+            Pupu's Funny &amp; Epic<br>
+            <span class="grad-text">3D Gaming World.</span>
+          </h1>
+          <p class="hero-sub">
+            Your sketch portrait now floats crystal-clear in a glowing 3D gaming arena! Play <strong>8 instant games</strong> (including <strong>3 hilarious Pupu photo games</strong>), jump into top sites like Poki &amp; CrazyGames, and save all your phone game links.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroFunnyBtn">🤣 Play Funny Pupu Bonk</button>
+            <button class="btn-secondary" id="heroPlayBtn">🚀 Star Runner 3D</button>
+            <a href="#vault" class="btn-secondary">＋ Paste Game Link</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong>8</strong>
+              <span>Built-in 3D / Funny Games</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="vaultCountStat">2</strong>
+              <span>Saved Phone Links</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="apiCountStat">12+</strong>
+              <span>Poki &amp; API Games</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated 3D Portal Cards — Every Photo Framed in a Neon Gaming Arena! -->
+        <div class="portal-stack">
+          <div class="portal-card featured tilt-card" data-open-game="bonk">
+            <div class="portal-bg-fx" aria-hidden="true"></div>
+            <div class="portal-photo-wrap">
+              <img src="assets/arcade-photo-1.jpg" alt="Pupu smiling in car">
+            </div>
+            <span class="portal-badge">🤣 Funny Game #1</span>
+            <div class="portal-info">
+              <h3>Pupu Photo Bonk 3D!</h3>
+              <p>Bonk bouncing Pupu photos with "BOING!" &amp; "HAHA!" combos</p>
+              <span class="play-pill">▶ PLAY FUNNY GAME</span>
+            </div>
+          </div>
+
+          <div class="portal-card tilt-card" data-open-game="bounce">
+            <div class="portal-bg-fx" aria-hidden="true"></div>
+            <div class="portal-photo-wrap">
+              <img src="assets/player-avatar.jpg" alt="Pupu in yellow shirt">
+            </div>
+            <span class="portal-badge">🦸 Funny Game #2</span>
+            <div class="portal-info">
+              <h3>Pupu Head Bounce</h3>
+              <p>Spinning flying Pupu!</p>
+              <span class="play-pill">▶ JUMP IN</span>
+            </div>
+          </div>
+
+          <div class="portal-card tilt-card" data-open-game="memory">
+            <div class="portal-bg-fx" aria-hidden="true"></div>
+            <div class="portal-photo-wrap">
+              <img src="assets/arcade-photo-2.jpg" alt="Pupu in white kurta">
+            </div>
+            <span class="portal-badge">🃏 3D Flip Game</span>
+            <div class="portal-info">
+              <h3>Pupu Memory 3D</h3>
+              <p>Match all Pupu photos</p>
+              <span class="play-pill">▶ FLIP CARDS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated 3D Photo Gallery Strip (All 4 Uploaded Photos in Live Gaming Arenas!) -->
+      <div class="container">
+        <div class="photo-gallery-strip">
+          <div class="gallery-tile tilt-card" data-open-game="bonk">
+            <img src="assets/hero-bg-sketch.jpg" alt="Sketch Pupu">
+            <span class="gallery-caption">Sketch Pupu · Tap to Play</span>
+          </div>
+          <div class="gallery-tile tilt-card" data-open-game="bounce">
+            <img src="assets/arcade-photo-1.jpg" alt="Car Pupu">
+            <span class="gallery-caption">Night Driver Pupu</span>
+          </div>
+          <div class="gallery-tile tilt-card" data-open-game="memory">
+            <img src="assets/player-avatar.jpg" alt="Yellow Pupu">
+            <span class="gallery-caption">Champion Pupu</span>
+          </div>
+          <div class="gallery-tile tilt-card" data-scroll="#vault">
+            <img src="assets/arcade-photo-2.jpg" alt="Kurta Pupu">
+            <span class="gallery-caption">Boss Pupu · Link Vault</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Instant Built-in Games (5 Arcade + 3 Funny Pupu Photo Games!) -->
+    <section class="section" id="arcade">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">🎮 8 Games · Instant 3D &amp; Funny Photo Gameplay</div>
+            <h2 class="section-title">Pupu Arcade <span class="grad-text">Games</span></h2>
+          </div>
+          <p class="section-sub">Play right here with funny sound effects, wobbling animated photos, 3D flip animations, keyboard + phone touch controls, and saved high scores!</p>
+        </div>
+
+        <div class="games-grid" id="miniGamesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Top Online Gaming Sites Hub -->
+    <section class="section" id="sites">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">🌐 More Online Gaming Sites</div>
+            <h2 class="section-title">Top Game <span class="grad-text">Websites</span></h2>
+          </div>
+          <p class="section-sub">One-click launch to the best free online gaming sites like Poki.com, CrazyGames, Y8, Coolmath, and more!</p>
+        </div>
+
+        <div class="sites-strip" id="topSitesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Custom Phone & Online Game Link Vault -->
+    <section class="section" id="vault">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">📱 Save Any Site, Phone Game or Video Link</div>
+            <h2 class="section-title">Paste Game <span class="grad-text">Link &amp; Name</span></h2>
+          </div>
+          <p class="section-sub">Paste any Play Store, App Store, Poki, CrazyGames, YouTube gameplay video, or browser game link. Every saved card gets a live neon gaming backdrop!</p>
+        </div>
+
+        <div class="vault-layout">
+          <div class="glass-panel">
+            <div class="vault-hero-thumb">
+              <img src="assets/arcade-photo-2.jpg" alt="Pupu vault icon">
+              <div>
+                <h3>Add to Pupu PlayVerse</h3>
+                <p>Paste any site URL, phone game link, or video link</p>
+              </div>
+            </div>
+
+            <form class="form-grid" id="addGameForm">
+              <div class="field">
+                <label for="gameNameInput">Game or Site Name</label>
+                <input id="gameNameInput" type="text" placeholder="e.g. Free Fire / BGMI / CrazyGames" required>
+              </div>
+              <div class="field">
+                <label for="gameUrlInput">Game Link / Video Link / Site URL</label>
+                <input id="gameUrlInput" type="url" placeholder="https://www.crazygames.com/ or Play Store link" required>
+              </div>
+              <div class="field">
+                <label for="gameCatInput">Category</label>
+                <select id="gameCatInput">
+                  <option value="Phone Game">📱 Phone Game</option>
+                  <option value="Gaming Site">🌐 Gaming Site (Poki/Y8)</option>
+                  <option value="Gameplay Video">🎬 Gameplay Video</option>
+                  <option value="Action / Racing">🏎️ Action / Racing</option>
+                  <option value="Funny / Arcade">🤣 Funny / Arcade</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Choose Animated Photo Cover</label>
+                <div class="cover-picker" id="coverPicker">
+                  <button type="button" class="cover-opt active" data-cover="assets/arcade-photo-2.jpg" aria-label="Use kurta photo"><img src="assets/arcade-photo-2.jpg" alt=""></button>
+                  <button type="button" class="cover-opt" data-cover="assets/arcade-photo-1.jpg" aria-label="Use car photo"><img src="assets/arcade-photo-1.jpg" alt=""></button>
+                  <button type="button" class="cover-opt" data-cover="assets/player-avatar.jpg" aria-label="Use yellow shirt photo"><img src="assets/player-avatar.jpg" alt=""></button>
+                  <button type="button" class="cover-opt" data-cover="assets/hero-bg-sketch.jpg" aria-label="Use sketch photo"><img src="assets/hero-bg-sketch.jpg" alt=""></button>
+                  <label class="upload-label">
+                    ＋ Upload Photo
+                    <input type="file" id="coverUploadInput" accept="image/*" hidden>
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%">＋ Save Link to Pupu PlayVerse</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="vault-cards" id="savedGamesGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Gaming API + Poki + Video Discovery -->
+    <section class="section" id="discover">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">🌐 Live API + Poki + Gameplay Videos</div>
+            <h2 class="section-title">Online Games &amp; <span class="grad-text">Video Feed</span></h2>
+          </div>
+          <span class="api-status" id="apiStatusBadge">Loading Game API…</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" class="search-input" id="gameSearchInput" placeholder="Search games (e.g. Moto, Subway, Shooter, Racing)…">
+          <button class="filter-pill active" data-filter="All">All</button>
+          <button class="filter-pill" data-filter="Action">Action</button>
+          <button class="filter-pill" data-filter="Racing">Racing</button>
+          <button class="filter-pill" data-filter="Shooter">Shooter</button>
+          <button class="filter-pill" data-filter="Arcade">Arcade</button>
+          <button class="filter-pill" data-filter="Sports">Sports</button>
+        </div>
+
+        <div class="api-grid" id="apiGamesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Pupu PlayVerse</strong> — 3D Animated Gaming Arena &amp; Funny Photo Games</span>
+      <span>Powered by 3D Canvas, Web Audio SFX &amp; FreeToGame API</span>
+    </div>
+  </footer>
+
+  <!-- Playable Game Modal (Canvas + 3D Flip Memory Board!) -->
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Pupu Photo Bonk</h3>
+          <div class="modal-score" id="modalScore">Score: 0 · Best: 0</div>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="Close game">✕</button>
+      </div>
+      <canvas id="gameCanvas" width="680" height="425"></canvas>
+      <div class="memory-board" id="memoryBoard"></div>
+      <div class="game-controls">
+        <span id="gameHelpText">Tap bouncing Pupu photos to score combos!</span>
+        <div class="touch-pad" id="touchPad">
+          <button class="pad-btn" data-dir="left" aria-label="Left">◀</button>
+          <button class="pad-btn" data-dir="up" aria-label="Up">▲</button>
+          <button class="pad-btn" data-dir="down" aria-label="Down">▼</button>
+          <button class="pad-btn" data-dir="right" aria-label="Right">▶</button>
+        </div>
+        <button class="btn-secondary" id="restartGameBtn">↺ Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="fx3d.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
